@@ -3,8 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1e293b">
-  <title>Fuel Tracker</title>
+  <meta name="description" content="Iritku — catat konsumsi BBM motor dengan metode full-tank. Lihat km/L rata-rata, data tersimpan lokal, dan tetap bisa dipakai offline.">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Iritku — Catat Irit BBM Motor">
+  <meta property="og:description" content="Catat konsumsi BBM motor dengan metode full-tank. Lihat km/L, data tersimpan lokal, jalan offline.">
+  <meta property="og:type" content="website">
+  <title>Iritku — Catat Irit BBM Motor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <style>
     :root {
       --primary: #3b82f6;
@@ -20,7 +26,6 @@
       --spacing: 0.5rem;
       --radius: 0.9rem;
       --border: rgba(15, 23, 42, 0.08);
-      --fab-size: 3.6rem;
       --field: #f8fafc;
       color-scheme: light dark;
     }
@@ -35,9 +40,6 @@
         --panel: rgba(255, 255, 255, 0.05);
         --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
         --border: rgba(255, 255, 255, 0.12);
-      }
-      body {
-        background: radial-gradient(120% 120% at 20% 20%, rgba(59, 130, 246, 0.08), transparent 55%), var(--bg);
       }
     }
 
@@ -56,45 +58,13 @@
 
     body {
       margin: 0;
-      font-family: "Sora", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: radial-gradient(120% 120% at 20% 20%, rgba(59, 130, 246, 0.06), transparent 55%), var(--bg);
       color: var(--text);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      z-index: 10;
-      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3);
-    }
-
-    .theme-fab {
-      position: fixed;
-      left: calc(var(--spacing) * 3);
-      bottom: calc(var(--spacing) * 3.5);
-      width: var(--fab-size);
-      height: var(--fab-size);
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--field);
-      color: var(--text);
-      box-shadow: var(--shadow);
-      font-size: 1.3rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      z-index: 9;
-    }
-
-    .theme-fab:hover { transform: translateY(-2px) scale(1.02); }
-    .theme-fab:active { transform: translateY(0); box-shadow: none; }
 
     .bar {
       position: fixed;
@@ -116,11 +86,56 @@
       text-align: center;
     }
 
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 8.5rem calc(var(--spacing) * 3) calc(var(--spacing) * 9);
+    #app-header {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      z-index: 10;
+      padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
     }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing);
+      margin-bottom: calc(var(--spacing) * 2);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(var(--spacing) * 1.2);
+    }
+
+    .brand .logo { width: 1.9rem; height: 1.9rem; border-radius: 0.5rem; }
+
+    .brand .name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .icon-btn {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--field);
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover { transform: translateY(-1px); }
 
     .stats {
       display: grid;
@@ -133,36 +148,36 @@
       -ms-overflow-style: none;
     }
 
-    .stats::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .stats::-webkit-scrollbar-thumb {
-      background: var(--panel);
-      border-radius: 999px;
-    }
+    .stats::-webkit-scrollbar { height: 6px; }
+    .stats::-webkit-scrollbar-thumb { background: var(--panel); border-radius: 999px; }
 
     .stat {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: calc(var(--spacing) * 2);
+      padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
       min-width: 150px;
-      backdrop-filter: blur(8px);
     }
 
     .stat .label {
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-bottom: calc(var(--spacing) * 1.5);
+      margin-bottom: calc(var(--spacing) * 1);
       display: block;
+      font-weight: 600;
     }
 
     .stat .value {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 700;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 12);
     }
 
     .history {
@@ -175,10 +190,15 @@
       background: var(--surface);
       border-radius: var(--radius);
       padding: calc(var(--spacing) * 2.5);
+      padding-left: calc(var(--spacing) * 2.5 + 6px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.12s ease;
     }
+
+    .card:active { transform: scale(0.99); }
 
     .card::before {
       content: "";
@@ -186,58 +206,111 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 8px;
+      width: 6px;
       background: var(--bar, var(--success));
     }
 
-    .card .delete-hint {
-      position: absolute;
-      top: calc(var(--spacing));
-      right: calc(var(--spacing));
-      color: var(--muted);
-      font-size: 0.85rem;
-      opacity: 0.6;
-    }
-
-    .card .meta {
+    .card .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: var(--spacing);
+    }
+
+    .card .date {
+      color: var(--muted);
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: var(--spacing);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card .del {
+      border: 1px solid var(--border);
+      background: var(--field);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .card .del.armed {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .card .ratio {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+      letter-spacing: -0.01em;
     }
 
     .card .sub {
-      display: flex;
-      gap: calc(var(--spacing) * 1.5);
       color: var(--muted);
-      font-size: 0.95rem;
-      flex-wrap: wrap;
+      font-size: 0.9rem;
+      margin-top: 0.1rem;
     }
 
     .card .notes {
-      margin-top: var(--spacing);
+      margin-top: calc(var(--spacing) * 1);
       color: var(--text);
       opacity: 0.9;
       white-space: pre-line;
+      font-size: 0.92rem;
     }
 
     .empty {
       text-align: center;
-      padding: calc(var(--spacing) * 6) calc(var(--spacing) * 3);
+      padding: calc(var(--spacing) * 7) calc(var(--spacing) * 3);
       color: var(--muted);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
       background: var(--panel);
     }
 
+    .empty .empty-icon { font-size: 2.6rem; margin-bottom: var(--spacing); }
+    .empty h2 { margin: 0 0 calc(var(--spacing) * 1.5); color: var(--text); font-size: 1.15rem; }
+    .empty p { margin: 0; line-height: 1.6; font-size: 0.95rem; }
+
+    .export-row {
+      margin-top: calc(var(--spacing) * 4);
+      text-align: center;
+    }
+
+    .export-btn {
+      border: 1px solid var(--border);
+      background: var(--field);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: calc(var(--spacing) * 1.2) calc(var(--spacing) * 2.5);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .export-btn:hover { transform: translateY(-1px); }
+
+    .app-footer {
+      margin-top: calc(var(--spacing) * 4);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
     #fab {
       position: fixed;
       right: calc(var(--spacing) * 3);
       bottom: calc(var(--spacing) * 3.5);
-      width: var(--fab-size);
-      height: var(--fab-size);
+      width: 3.6rem;
+      height: 3.6rem;
       border-radius: 50%;
       border: none;
       background: var(--primary);
@@ -279,10 +352,11 @@
       overflow-y: auto;
     }
 
-    .modal header {
-      position: static;
-      background: transparent;
-      box-shadow: none;
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spacing);
       padding: 0 0 calc(var(--spacing) * 2);
     }
 
@@ -335,7 +409,8 @@
       transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
     }
 
-    .help .info:hover::after {
+    .help .info:hover::after,
+    .help .info:focus::after {
       opacity: 1;
       visibility: visible;
       transform: translate(0, 0);
@@ -362,6 +437,7 @@
       background: var(--field);
       color: var(--text);
       font-size: 1rem;
+      font-family: inherit;
       outline: none;
       transition: border 0.2s ease, box-shadow 0.2s ease;
     }
@@ -397,6 +473,7 @@
       border-radius: var(--radius);
       padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
       font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
@@ -487,33 +564,52 @@
         padding: calc(var(--spacing) * 3) calc(var(--spacing) * 3) calc(var(--spacing) * 5);
         overflow-y: auto;
       }
-      main { padding: 9.5rem calc(var(--spacing) * 2.5) calc(var(--spacing) * 9); }
+      main { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2.5) calc(var(--spacing) * 12); }
       #fab { right: calc(var(--spacing) * 2.5); }
-      .theme-fab { left: calc(var(--spacing) * 2.5); }
     }
   </style>
 </head>
 <body>
   <div class="bar" aria-hidden="true"></div>
-  <div id="banner"></div>
-  <header>
+  <div id="banner" role="alert"></div>
+  <header id="app-header">
+    <div class="brand-row">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
+          <rect width="512" height="512" rx="112" fill="#0f172a"/>
+          <rect x="150" y="148" width="176" height="214" rx="30" fill="#ffffff"/>
+          <rect x="192" y="196" width="92" height="74" rx="16" fill="#3b82f6"/>
+          <path d="M150 356h176v26a20 20 0 0 1-20 20H170a20 20 0 0 1-20-20v-26Z" fill="#ffffff"/>
+          <path d="M326 208h20c26 0 46 20 46 46v88a22 22 0 0 1-44 0v-76" fill="none" stroke="#3b82f6" stroke-width="20" stroke-linecap="round"/>
+          <path d="M368 254h24v-34c0-11-4-21-12-29l-14-14" fill="none" stroke="#3b82f6" stroke-width="20" stroke-linecap="round"/>
+        </svg>
+        <span class="name">Iritku</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" aria-label="Ubah tema">🌓</button>
+    </div>
     <div class="stats" id="stats"></div>
   </header>
   <main>
-    <section class="history" id="history"></section>
+    <section class="history" id="history" aria-label="Riwayat pengisian"></section>
+    <section class="export-row" id="export-row" hidden>
+      <button type="button" class="export-btn" id="export-btn">⬇ Ekspor CSV</button>
+    </section>
+    <footer class="app-footer">Iritku v1.0 · Data tersimpan lokal di perangkat ini</footer>
   </main>
   <button id="fab" aria-label="Tambah catatan">+</button>
-  <button id="theme-toggle" class="theme-fab" aria-label="Ubah tema">🌓</button>
 
   <dialog id="entry-dialog">
     <div class="modal">
-      <header>
-        <h2 id="form-title">Catat Pengisian</h2>
-        <div class="help">
-          <span class="info" tabindex="0" data-tooltip="Cara ukur: Isi fulltank → Catat KM → Pakai motor → Isi fulltank lagi → Input jarak & liter yang masuk">i</span>
-          <span>Metode full-tank untuk akurasi.</span>
+      <div class="modal-head">
+        <div>
+          <h2 id="form-title">Catat Pengisian</h2>
+          <div class="help">
+            <span class="info" tabindex="0" data-tooltip="Cara ukur: Isi fulltank → Catat KM → Pakai motor → Isi fulltank lagi → Input jarak & liter yang masuk">i</span>
+            <span>Metode full-tank untuk akurasi.</span>
+          </div>
         </div>
-      </header>
+        <button type="button" class="icon-btn" id="close-btn" aria-label="Tutup">✕</button>
+      </div>
       <form id="entry-form" novalidate>
         <label for="distance">
           Jarak Tempuh (km)
@@ -530,7 +626,7 @@
         </div>
         <label for="fuel">
           BBM untuk Isi Penuh (L)
-          <input type="number" inputmode="decimal" id="fuel" name="fuel" min="0.001" max="99" step="0.001" required placeholder="Berapa liter sampai tangki penuh lagi">
+          <input type="text" inputmode="decimal" id="fuel" name="fuel" required placeholder="Berapa liter sampai tangki penuh lagi">
           <div class="error" id="fuel-error"></div>
         </label>
         <label for="date">
@@ -551,64 +647,23 @@
     </div>
   </dialog>
 
+  <noscript>
+    <div style="padding: 1rem; text-align: center; font-weight: 600;">Iritku membutuhkan JavaScript untuk berjalan.</div>
+  </noscript>
+
   <script>
-    const manifest = {
-      name: "Fuel Tracker",
-      short_name: "Fuel",
-      start_url: "/",
-      display: "standalone",
-      theme_color: "#1e293b",
-      background_color: "#ffffff",
-      icons: [
-        { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%231e293b'/%3E%3Cpath d='M38 32h28c10 0 18 8 18 18v48c0 8-6 14-14 14H38c-8 0-14-6-14-14V46c0-8 6-14 14-14Z' fill='%23fff'/%3E%3Cpath d='M76 28c10 0 18 8 18 18v34h6c6 0 10-4 10-10v-9c0-6-2-11-6-15l-8-8V28h-8v18l10 10c2 2 4 6 4 10v4c0 2-2 4-4 4h-4V46c0-10-8-18-18-18H44c-10 0-18 8-18 18v44c0 10 8 18 18 18h32c10 0 18-8 18-18V46c0-10-8-18-18-18H44c-10 0-18 8-18 18' fill='%233b82f6'/%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
-        { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%231e293b'/%3E%3Cpath d='M76 64h80c18 0 32 14 32 32v96c0 14-10 24-24 24H76c-14 0-24-10-24-24V88c0-14 10-24 24-24Z' fill='%23fff'/%3E%3Cpath d='M156 56c18 0 32 14 32 32v68h10c10 0 18-8 18-18v-20c0-10-4-20-12-26l-16-14V56h-16v34l18 16c4 4 6 10 6 16v8c0 4-4 8-8 8h-6V88c0-18-14-32-32-32H92c-18 0-32 14-32 32v100c0 18 14 32 32 32h64c18 0 32-14 32-32V88c0-18-14-32-32-32H92c-18 0-32 14-32 32' fill='%233b82f6'/%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
-      ]
-    };
-
-    const swScript = `
-      const CACHE_NAME = 'fuel-tracker-v1';
-      const URLS = ['.', '/'];
-      self.addEventListener('install', (event) => {
-        event.waitUntil(
-          caches.open(CACHE_NAME).then((cache) => cache.addAll(URLS)).then(() => self.skipWaiting())
-        );
-      });
-      self.addEventListener('activate', (event) => {
-        event.waitUntil(
-          caches.keys().then((keys) =>
-            Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
-          ).then(() => self.clients.claim())
-        );
-      });
-      self.addEventListener('fetch', (event) => {
-        if (event.request.method !== 'GET') return;
-        event.respondWith(
-          caches.match(event.request).then((cached) => {
-            if (cached) return cached;
-            return fetch(event.request).then((response) => {
-              if (!response || response.status !== 200 || response.type === 'opaque') return response;
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-              return response;
-            }).catch(() => cached);
-          })
-        );
-      });
-    `;
-
     const qs = (sel) => document.querySelector(sel);
-    const qsa = (sel) => Array.from(document.querySelectorAll(sel));
 
     const elements = {
       stats: qs('#stats'),
       history: qs('#history'),
       fab: qs('#fab'),
       dialog: qs('#entry-dialog'),
-      modal: qs('.modal'),
       form: qs('#entry-form'),
       formTitle: qs('#form-title'),
       submit: qs('#submit-btn'),
       cancel: qs('#cancel-btn'),
+      closeBtn: qs('#close-btn'),
       banner: qs('#banner'),
       distance: qs('#distance'),
       fuel: qs('#fuel'),
@@ -616,10 +671,10 @@
       notes: qs('#notes'),
       themeToggle: qs('#theme-toggle'),
       mapError: qs('#map-helper-error'),
-      mapActions: qs('#map-helper-actions'),
       mapOpen: qs('#map-helper-open'),
       mapPaste: qs('#map-helper-paste'),
-      mapCta: qs('#map-helper-paste'),
+      exportRow: qs('#export-row'),
+      exportBtn: qs('#export-btn'),
       errors: {
         distance: qs('#distance-error'),
         fuel: qs('#fuel-error'),
@@ -627,6 +682,9 @@
         notes: qs('#notes-error'),
       },
     };
+
+    const STORAGE_KEY = 'iritkuData';
+    const LEGACY_KEY = 'fuelTrackerData';
 
     const state = {
       data: null,
@@ -636,19 +694,16 @@
       mediaQuery: null,
     };
 
-    const defaultData = {
-      entries: [],
-      settings: { darkMode: 'auto', language: 'id' },
-    };
+    const defaultSettings = { darkMode: 'auto', language: 'id' };
 
     const freshData = () => ({
       entries: [],
-      settings: { ...defaultData.settings },
+      settings: { ...defaultSettings },
     });
 
     function supportsLocalStorage() {
       try {
-        const testKey = '__fuel_test__';
+        const testKey = '__iritku_test__';
         localStorage.setItem(testKey, '1');
         localStorage.removeItem(testKey);
         return true;
@@ -685,7 +740,7 @@
       }));
       const settings = raw.settings && typeof raw.settings === 'object'
         ? { darkMode: raw.settings.darkMode || 'auto', language: 'id' }
-        : { ...defaultData.settings };
+        : { ...defaultSettings };
       return { entries: normalizedEntries, settings };
     }
 
@@ -697,24 +752,29 @@
         return;
       }
 
-      const raw = localStorage.getItem('fuelTrackerData');
+      let raw = localStorage.getItem(STORAGE_KEY);
+      const isLegacy = !raw;
+      if (isLegacy) raw = localStorage.getItem(LEGACY_KEY);
+
       if (!raw) {
         state.data = freshData();
         saveData();
         return;
       }
+
       const parsed = safeParse(raw);
       state.data = normalizeData(parsed);
-      if (!parsed) {
-        showBanner('Data tersimpan rusak. Data direset.');
-        saveData();
+      if (!parsed) showBanner('Data tersimpan rusak. Data direset.');
+      saveData();
+      if (isLegacy && parsed) {
+        try { localStorage.removeItem(LEGACY_KEY); } catch (_) { /* ignore */ }
       }
     }
 
     function saveData() {
       if (!state.storageSupported) return;
       try {
-        localStorage.setItem('fuelTrackerData', JSON.stringify(state.data));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
       } catch (error) {
         showBanner('Gagal menyimpan. Pastikan penyimpanan masih tersedia.');
         console.error(error);
@@ -728,8 +788,7 @@
     function computeRatio(distance, fuel) {
       if (!fuel) return null;
       const ratio = distance / fuel;
-      if (!isFinite(ratio)) return null;
-      return ratio;
+      return Number.isFinite(ratio) ? ratio : null;
     }
 
     function formatNumber(value, opts = {}) {
@@ -742,9 +801,9 @@
       return formatNumber(fuel, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function ratioLabel(value) {
+    function formatRatio(value) {
       if (value === null) return 'Invalid';
-      return `1:${value.toFixed(2)}`;
+      return formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function ratioColor(value) {
@@ -759,31 +818,30 @@
       elements.banner.style.display = 'block';
     }
 
-    function hideBanner() {
-      elements.banner.style.display = 'none';
+    function makeStat(label, value) {
+      const stat = document.createElement('div');
+      stat.className = 'stat';
+      const labelEl = document.createElement('span');
+      labelEl.className = 'label';
+      labelEl.textContent = label;
+      const valueEl = document.createElement('div');
+      valueEl.className = 'value';
+      valueEl.textContent = value;
+      stat.append(labelEl, valueEl);
+      return stat;
     }
 
     function renderStats() {
       const entries = state.data.entries;
+      elements.stats.replaceChildren();
+
       if (!entries.length) {
-        elements.stats.innerHTML = `
-          <div class="stat">
-            <span class="label">Rata-rata</span>
-            <div class="value">-</div>
-          </div>
-          <div class="stat">
-            <span class="label">Terbaik</span>
-            <div class="value">-</div>
-          </div>
-          <div class="stat">
-            <span class="label">Terburuk</span>
-            <div class="value">-</div>
-          </div>
-          <div class="stat">
-            <span class="label">Total</span>
-            <div class="value">0 km / 0 L</div>
-          </div>
-        `;
+        elements.stats.append(
+          makeStat('Rata-rata', '-'),
+          makeStat('Terbaik', '-'),
+          makeStat('Terburuk', '-'),
+          makeStat('Total', '0 km / 0 L'),
+        );
         return;
       }
 
@@ -794,70 +852,96 @@
       const best = ratios.length ? Math.max(...ratios) : null;
       const worst = ratios.length ? Math.min(...ratios) : null;
 
-      elements.stats.innerHTML = `
-        <div class="stat">
-          <span class="label">Rata-rata</span>
-          <div class="value">${avg === null ? 'Invalid' : `${avg.toFixed(2)} km/L`}</div>
-        </div>
-        <div class="stat">
-          <span class="label">Terbaik</span>
-          <div class="value">${best === null ? '-' : `${best.toFixed(2)} km/L`}</div>
-        </div>
-        <div class="stat">
-          <span class="label">Terburuk</span>
-          <div class="value">${worst === null ? '-' : `${worst.toFixed(2)} km/L`}</div>
-        </div>
-        <div class="stat">
-          <span class="label">Total</span>
-          <div class="value">${formatNumber(totalDistance, { maximumFractionDigits: 1 })} km / ${formatFuel(totalFuel)} L</div>
-        </div>
-      `;
+      elements.stats.append(
+        makeStat('Rata-rata', avg === null ? 'Invalid' : `${formatRatio(avg)} km/L`),
+        makeStat('Terbaik', best === null ? '-' : `${formatRatio(best)} km/L`),
+        makeStat('Terburuk', worst === null ? '-' : `${formatRatio(worst)} km/L`),
+        makeStat('Total', `${formatNumber(totalDistance, { maximumFractionDigits: 1 })} km / ${formatFuel(totalFuel)} L`),
+      );
+    }
+
+    function makeEmptyState() {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      const icon = document.createElement('div');
+      icon.className = 'empty-icon';
+      icon.textContent = '⛽';
+      const heading = document.createElement('h2');
+      heading.textContent = 'Belum ada catatan';
+      const hint = document.createElement('p');
+      const plus = document.createElement('strong');
+      plus.textContent = '+';
+      hint.append(
+        'Tap tombol ', plus, ' untuk mencatat pengisian pertamamu.',
+        document.createElement('br'),
+        'Caranya: isi penuh → jalan seperti biasa → isi penuh lagi →',
+        document.createElement('br'),
+        'catat jarak & liter yang masuk.',
+      );
+      empty.append(icon, heading, hint);
+      return empty;
+    }
+
+    function makeCard(entry) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.id = entry.id;
+      card.style.setProperty('--bar', ratioColor(entry.ratio));
+
+      const top = document.createElement('div');
+      top.className = 'top';
+      const date = document.createElement('span');
+      date.className = 'date';
+      date.textContent = formatDate(entry.timestamp);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.setAttribute('aria-label', 'Hapus catatan');
+      del.textContent = '🗑';
+      top.append(date, del);
+
+      const ratio = document.createElement('div');
+      ratio.className = 'ratio';
+      ratio.style.color = ratioColor(entry.ratio);
+      ratio.textContent = `${formatRatio(entry.ratio)} km/L`;
+
+      const sub = document.createElement('div');
+      sub.className = 'sub';
+      sub.textContent = `${formatNumber(entry.distance, { maximumFractionDigits: 1 })} km · ${formatFuel(entry.fuel)} L`;
+
+      card.append(top, ratio, sub);
+      if (entry.notes) {
+        const notes = document.createElement('div');
+        notes.className = 'notes';
+        notes.textContent = entry.notes;
+        card.append(notes);
+      }
+
+      attachCardEvents(card, entry);
+      return card;
     }
 
     function renderHistory() {
       const entries = state.data.entries;
+      elements.exportRow.hidden = !entries.length;
+      elements.history.replaceChildren();
       if (!entries.length) {
-        elements.history.innerHTML = `<div class="empty">Belum ada data. Tap + untuk menambah.</div>`;
+        elements.history.append(makeEmptyState());
         return;
       }
-
-      elements.history.innerHTML = '';
-      entries.forEach((entry) => {
-        const card = document.createElement('article');
-        card.className = 'card';
-        card.dataset.id = entry.id;
-        card.style.setProperty('--bar', ratioColor(entry.ratio));
-        card.innerHTML = `
-          <span class="delete-hint">Tahan untuk hapus</span>
-          <div class="meta">
-            <span>${formatDate(entry.timestamp)}</span>
-            <span>${ratioLabel(entry.ratio)}</span>
-          </div>
-          <div class="sub">
-            <span>${formatNumber(entry.distance, { maximumFractionDigits: 1 })} km</span>
-            <span>${formatFuel(entry.fuel)} L</span>
-          </div>
-          ${entry.notes ? `<div class="notes">${escapeHtml(entry.notes)}</div>` : ''}
-        `;
-        attachCardEvents(card, entry);
-        elements.history.appendChild(card);
-      });
+      entries.forEach((entry) => elements.history.append(makeCard(entry)));
     }
 
     function formatDate(ts) {
       return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(ts));
     }
 
-    function escapeHtml(text) {
-      return text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char] || char));
-    }
-
     function setFormDefaults(entry = null) {
       const today = new Date();
       const iso = today.toISOString().slice(0, 10);
       elements.form.reset();
-      elements.distance.value = entry ? entry.distance : '';
-      elements.fuel.value = entry ? entry.fuel : '';
+      elements.distance.value = entry ? String(entry.distance) : '';
+      elements.fuel.value = entry ? String(entry.fuel) : '';
       elements.date.value = entry ? entry.date : iso;
       elements.notes.value = entry ? entry.notes || '' : '';
       clearErrors();
@@ -873,13 +957,12 @@
 
     function validateForm() {
       let valid = true;
-      const distanceRaw = elements.distance.value.trim();
-      const distanceParsed = parseDistanceText(distanceRaw);
-      const fuel = Number(elements.fuel.value);
+      const distanceParsed = parseNumberText(elements.distance.value.trim());
+      const fuelParsed = parseNumberText(elements.fuel.value.trim());
       const date = elements.date.value;
       clearErrors();
 
-      if (!distanceParsed || distanceParsed <= 0) {
+      if (!distanceParsed) {
         elements.errors.distance.textContent = 'Jarak harus lebih dari 0';
         valid = false;
       } else if (distanceParsed > 9999) {
@@ -887,10 +970,10 @@
         valid = false;
       }
 
-      if (!fuel || fuel <= 0) {
+      if (!fuelParsed) {
         elements.errors.fuel.textContent = 'BBM harus lebih dari 0';
         valid = false;
-      } else if (fuel > 99) {
+      } else if (fuelParsed > 99) {
         elements.errors.fuel.textContent = 'Maksimal 99 L';
         valid = false;
       }
@@ -904,18 +987,18 @@
       return valid;
     }
 
-    function parseDistanceText(text) {
+    function parseNumberText(text) {
       if (!text) return null;
       const normalized = text.replace(',', '.');
       const match = normalized.match(/(\d+(?:\.\d+)?)/);
       if (!match) return null;
       const value = parseFloat(match[1]);
-      if (!isFinite(value) || value <= 0) return null;
+      if (!Number.isFinite(value) || value <= 0) return null;
       return value;
     }
 
     function applyMapDistance() {
-      const parsed = parseDistanceText(elements.distance.value.trim());
+      const parsed = parseNumberText(elements.distance.value.trim());
       if (parsed === null) {
         elements.mapError.textContent = 'Tidak bisa baca jarak. Gunakan format "12,3 km".';
         return false;
@@ -930,9 +1013,9 @@
     let pasteCueTimeout = null;
     function startPasteCue() {
       if (pasteCueTimeout) clearTimeout(pasteCueTimeout);
-      elements.mapCta?.classList.add('cta-pulse');
+      elements.mapPaste?.classList.add('cta-pulse');
       pasteCueTimeout = setTimeout(() => {
-        elements.mapCta?.classList.remove('cta-pulse');
+        elements.mapPaste?.classList.remove('cta-pulse');
       }, 4200);
     }
 
@@ -950,7 +1033,7 @@
           elements.distance.focus();
         }
       } catch (err) {
-        elements.mapError.textContent = 'Gagal akses clipboard. Pastikan izin diberikan.';
+        elements.mapError.textContent = 'Gagal akses clipboard. Tempel manual lalu klik "Isi".';
         console.error(err);
       }
     }
@@ -998,37 +1081,41 @@
     }
 
     function attachCardEvents(card, entry) {
-      let timer = null;
-      let longPressed = false;
+      const del = card.querySelector('.del');
+      let disarmTimer = null;
 
-      const clear = () => {
-        if (timer) clearTimeout(timer);
-        timer = null;
+      const disarm = () => {
+        del.classList.remove('armed');
+        del.textContent = '🗑';
+        del.setAttribute('aria-label', 'Hapus catatan');
+        if (disarmTimer) {
+          clearTimeout(disarmTimer);
+          disarmTimer = null;
+        }
       };
 
-      card.addEventListener('pointerdown', () => {
-        longPressed = false;
-        timer = setTimeout(() => {
-          longPressed = true;
-          clear();
-          const sure = confirm('Hapus catatan ini?');
-          if (sure) deleteEntry(entry.id);
-        }, 650);
-      });
-
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach((event) => {
-        card.addEventListener(event, clear);
+      del.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (del.classList.contains('armed')) {
+          disarm();
+          deleteEntry(entry.id);
+          return;
+        }
+        del.classList.add('armed');
+        del.textContent = 'Hapus?';
+        del.setAttribute('aria-label', 'Yakin hapus catatan?');
+        disarmTimer = setTimeout(disarm, 2600);
       });
 
       card.addEventListener('click', () => {
-        if (longPressed) return;
+        disarm();
         openDialog(entry);
       });
     }
 
     function buildEntryFromForm() {
-      const distance = parseDistanceText(elements.distance.value.trim()) || 0;
-      const fuel = Number(elements.fuel.value);
+      const distance = parseNumberText(elements.distance.value.trim()) || 0;
+      const fuel = parseNumberText(elements.fuel.value.trim()) || 0;
       const dateStr = elements.date.value;
       const timestamp = dateStr ? new Date(dateStr + 'T00:00:00').getTime() : Date.now();
       const ratio = computeRatio(distance, fuel);
@@ -1043,6 +1130,35 @@
       };
     }
 
+    function csvField(value) {
+      const s = String(value);
+      return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function exportCsv() {
+      const rows = state.data.entries.slice().sort((a, b) => a.timestamp - b.timestamp);
+      if (!rows.length) return;
+      const lines = ['Tanggal;Jarak (km);BBM (L);Konsumsi (km/L);Catatan'];
+      rows.forEach((e) => {
+        lines.push([
+          e.date,
+          e.distance,
+          e.fuel,
+          e.ratio === null ? '' : e.ratio.toFixed(2),
+          e.notes || '',
+        ].map(csvField).join(';'));
+      });
+      const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `iritku-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function renderAll() {
       renderStats();
       renderHistory();
@@ -1051,6 +1167,7 @@
     function wireEvents() {
       elements.fab.addEventListener('click', () => openDialog());
       elements.cancel.addEventListener('click', closeDialog);
+      elements.closeBtn.addEventListener('click', closeDialog);
       ['input', 'change'].forEach((evt) => {
         elements.form.addEventListener(evt, updateSubmitState);
       });
@@ -1075,6 +1192,7 @@
         state.mapIntent = true;
         startPasteCue();
       });
+      elements.exportBtn.addEventListener('click', exportCsv);
       elements.themeToggle.addEventListener('click', cycleTheme);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && state.mapIntent) {
@@ -1098,15 +1216,6 @@
       });
     }
 
-    function installManifest() {
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = url;
-      document.head.appendChild(link);
-    }
-
     function systemPrefersDark() {
       return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
@@ -1120,11 +1229,11 @@
     function applyThemeColor(effective) {
       const theme = effective || effectiveTheme();
       const color = theme === 'dark' ? '#0b1220' : '#ffffff';
-      let meta = document.querySelector('meta[name="theme-color"]');
+      let meta = document.querySelector('meta[name="theme-color"]:not([media])');
       if (!meta) {
         meta = document.createElement('meta');
         meta.name = 'theme-color';
-        document.head.appendChild(meta);
+        document.head.append(meta);
       }
       meta.setAttribute('content', color);
     }
@@ -1143,10 +1252,13 @@
 
     function updateThemeToggleLabel(setting, eff) {
       if (!elements.themeToggle) return;
-      const icon = setting === 'auto' ? '🌓' : setting === 'dark' ? '🌙' : '☀️';
+      const themeIcons = { auto: '🌓', dark: '🌙', light: '☀️' };
+      const icon = themeIcons[setting] || '🌓';
+      const themeNames = { dark: 'Gelap', light: 'Terang' };
+      const effName = themeNames[eff] || 'Terang';
       const label = setting === 'auto'
-        ? `Tema: Auto (${eff === 'dark' ? 'Gelap' : 'Terang'})`
-        : `Tema: ${setting === 'dark' ? 'Gelap' : 'Terang'}`;
+        ? `Tema: Auto (${effName})`
+        : `Tema: ${themeNames[setting] || 'Terang'}`;
       elements.themeToggle.textContent = icon;
       elements.themeToggle.setAttribute('aria-label', `${label}. Klik untuk ganti`);
     }
@@ -1173,13 +1285,10 @@
 
     function registerServiceWorker() {
       if (!('serviceWorker' in navigator)) return;
-      const blob = new Blob([swScript], { type: 'text/javascript' });
-      const url = URL.createObjectURL(blob);
-      navigator.serviceWorker.register(url).catch((err) => console.error('SW register failed', err));
+      navigator.serviceWorker.register('./sw.js').catch((err) => console.error('SW register failed', err));
     }
 
     function init() {
-      installManifest();
       registerServiceWorker();
       bindThemeWatcher();
       loadData();

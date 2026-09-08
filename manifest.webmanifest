@@ -1,0 +1,17 @@
+{
+  "name": "Iritku — Catat Irit BBM Motor",
+  "short_name": "Iritku",
+  "description": "Catat konsumsi BBM motor dengan metode full-tank. Lihat km/L, data tersimpan lokal, bisa dipakai offline.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["utilities", "productivity", "automotive"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
