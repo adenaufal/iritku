@@ -87,7 +87,7 @@ wins.
 
 ## Deploy
 
-- Hosting is **Cloudflare Pages**, project `iritku` → https://iritku.pages.dev.
+- Hosting is **Cloudflare Pages**, project `iritku` → <https://iritku.pages.dev>.
   The old Netlify site (`fuelio.netlify.app`) is retired.
 - **Production deploy** (after staging the site files):
 
