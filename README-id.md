@@ -90,14 +90,19 @@ menolak mendaftarkan service worker dari URL `file://`, jadi membuka
 dipasang (fitur lain tetap jalan). Secara lokal:
 
 ```bash
-git clone https://github.com/adenaufal/fuelio.git
-cd fuelio
+git clone https://gitlab.com/adenaufal/iritku.git
+cd iritku
 python3 -m http.server 8000
 # lalu buka http://localhost:8000/
 ```
 
 Untuk produksi, hosting statis apa pun bisa — Netlify, GitHub Pages, direktori
 nginx/Apache biasa. Tidak ada yang perlu di-build atau dikonfigurasi.
+
+Aplikasi live berjalan di Cloudflare Pages (proyek `iritku`). Deploy dilakukan
+dengan unggah langsung `index.html` dan `sw.js` lewat
+`npx wrangler pages deploy`, tidak terhubung ke push Git; perintah lengkapnya
+ada di [`AGENTS.md`](AGENTS.md).
 
 ## Cara pakai
 
@@ -178,11 +183,12 @@ halaman, header, manifest, nama file ekspor, dan nama cache. Kunci penyimpanan
 `fuelTrackerData` adalah satu-satunya pengecualian yang disengaja, dengan
 alasan kompatibilitas di atas.
 
-Dua hal masih di luar jangkauan perubahan kode:
+Repositori dan hosting juga sudah berganti nama: repo sekarang `iritku` di
+GitLab, dan aplikasi pindah dari `fuelio.netlify.app` yang sudah dipensiunkan
+ke `iritku.pages.dev`.
 
-- **Nama repositori dan subdomain Netlify masih `fuelio`.** Mengganti nama repo
-  GitHub dan situs Netlify adalah langkah manual pemilik repo; tautan demo di
-  atas akan berubah setelah itu dilakukan.
+Satu hal masih di luar jangkauan perubahan kode:
+
 - **Belum ada penelusuran merek formal.** Sebelum ada pemasaran berbayar atau
   pendaftaran di app store dengan nama Iritku, penelusuran PDKI (basis data
   merek Indonesia, kelas 9 dan 42) sangat disarankan.

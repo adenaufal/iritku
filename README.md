@@ -84,14 +84,18 @@ refuse to register a service worker from a `file://` URL, so opening
 else still works). Locally:
 
 ```bash
-git clone https://github.com/adenaufal/fuelio.git
-cd fuelio
+git clone https://gitlab.com/adenaufal/iritku.git
+cd iritku
 python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
 
 For production, any static host works — Netlify, GitHub Pages, a plain
 nginx/Apache directory. There is nothing to build or configure.
+
+The live app runs on Cloudflare Pages (project `iritku`). Deploys are direct
+uploads of `index.html` and `sw.js` with `npx wrangler pages deploy`, not tied
+to Git pushes; the exact command is in [`AGENTS.md`](AGENTS.md).
 
 ## Usage
 
@@ -169,11 +173,12 @@ unrelated car-navigation app by Sygic. It has been renamed to **Iritku**
 export filenames, and cache names. The `fuelTrackerData` storage key is the one
 deliberate exception, for the compatibility reason above.
 
-Two things remain outside what a code change can do:
+The repository and the hosting have been renamed as well: the repo is `iritku`
+on GitLab, and the app moved from the retired `fuelio.netlify.app` to
+`iritku.pages.dev`.
 
-- **Repository and Netlify subdomain still say `fuelio`.** Renaming the GitHub
-  repo and the Netlify site is a manual step for the repo owner; the live demo
-  link above will change when they do it.
+One thing remains outside what a code change can do:
+
 - **No formal trademark search has been done.** Before any paid marketing or an
   app-store listing under the Iritku name, a PDKI search (Indonesia's trademark
   database, classes 9 and 42) is strongly recommended.
